@@ -2,13 +2,14 @@
 
 Projet de compilation, ENSI II2. Vérifie qu'un fichier Pascal respecte la grammaire du sujet et s'arrête à la première erreur.
 
-**État :** lexer fait (tables à faire) · parser fait · sémantique et code à pile à faire.
+**État :** lexer fait (automate à états, table des identificateurs ; table des symboles à faire) · parser fait · sémantique et code à pile à faire.
 
 ## Utilisation
 
 ```
 gcc -Wall -Wextra -o pascal main.c lexer.c parser.c
 ./pascal ok1.pas
+./pascal                # lit exemple_code.txt par défaut
 ```
 
 Succès : `Analyse syntaxique reussie.`
@@ -16,7 +17,7 @@ Erreur : `Erreur syntaxique ligne 5 : attendu instruction, trouve 'end'`
 
 ## Fichiers
 
-- `lexer.c/.h` : découpe le texte en unités lexicales
+- `lexer.c/.h` : analyseur lexical par automate à états (états numérotés comme sur le tableau), renvoie (UL, attribut)
 - `parser.c/.h` : descente récursive prédictive, une fonction par non-terminal
 - `main.c` : ouvre le fichier et lance `parse()`
 
@@ -45,6 +46,4 @@ Facteur       → id | nb | ( Exp_simple ) | not Facteur
 
 ## Limites connues
 
-- Numéro de ligne parfois décalé de 1
-- Mots-clés sensibles à la casse
 - Pas de chaînes ni de caractères littéraux

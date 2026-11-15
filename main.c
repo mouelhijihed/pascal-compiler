@@ -5,13 +5,17 @@
 
 int main(int argc, char **argv) {
     FILE *fp;
-    if (argc != 2) {
-        fprintf(stderr, "Usage : %s fichier.pas\n", argv[0]);
+    const char *nom = "exemple_code.txt";
+    if (argc > 2) {
+        fprintf(stderr, "Usage : %s [fichier.pas]\n", argv[0]);
         return 1;
     }
-    fp = fopen(argv[1], "r");
+    if (argc == 2) {
+        nom = argv[1];
+    }
+    fp = fopen(nom, "r");
     if (!fp) {
-        perror(argv[1]);
+        perror(nom);
         return 1;
     }
     lexer_init(fp);
