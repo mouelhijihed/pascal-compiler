@@ -10,7 +10,7 @@ begin    (* pgcd *)
      while nombre_1 <> nombre_2 do  (* PGCD trouvé lorsqu'ils sont égaux *)
         if nombre_1 > nombre_2 then (* soustraire le plus petit du plus grand *)
               nombre_1 := nombre_1 - nombre_2
-        else nombre_2 := nombre_2 - nombre_1;
+        else nombre_2 := nombre2_ - nombre_1;
 
      writeln (nombre_1)
 
